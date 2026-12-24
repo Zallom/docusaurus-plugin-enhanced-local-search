@@ -14,6 +14,10 @@ export interface IndexedPage {
   c: string;
   b: string[];
   s: IndexedSection[];
+  /** Nom court dans le menu, s'il diffère du titre. */
+  l?: string;
+  /** Poids de la page (`pageBoosts`), absent s'il vaut 1. */
+  w?: number;
   k?: string;
   p?: number;
   m?: 1;

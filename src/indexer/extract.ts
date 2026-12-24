@@ -14,6 +14,10 @@ export interface ExtractedPage {
   title: string;
   description: string;
   breadcrumbs: string[];
+  /** Nom de la page dans le menu (dernier élément du fil d'Ariane), s'il diffère du titre. */
+  label: string | null;
+  /** Contenu de la balise `<meta name="keywords">`. */
+  keywords: string;
   sections: IndexedSection[];
   canonical: string | null;
   noindex: boolean;
@@ -53,8 +57,15 @@ export function extractPage(html: string, options: ExtractOptions): ExtractedPag
   const title = (h1 ? headingText(h1) : '') || titleTag.replace(suffix, '');
   if (!title) return null;
 
-  const breadcrumbs = root
-    .querySelectorAll('.theme-doc-breadcrumbs .breadcrumbs__item')
+  const keywords = clean(root.querySelector('meta[name="keywords"]')?.getAttribute('content') ?? '');
+
+  // L'élément actif est la page elle-même, sous son nom du menu (`sidebar_label`).
+  const crumbItems = root.querySelectorAll('.theme-doc-breadcrumbs .breadcrumbs__item');
+  const active = crumbItems.find((item) => item.classList.contains('breadcrumbs__item--active'));
+  const activeText = active ? clean(active.text) : '';
+  const label = activeText && activeText !== title ? activeText : null;
+  const breadcrumbs = crumbItems
+    .filter((item) => item !== active)
     .map((item) => clean(item.text))
     .filter((text) => text && text !== title);
 
@@ -109,6 +120,8 @@ export function extractPage(html: string, options: ExtractOptions): ExtractedPag
     title,
     description,
     breadcrumbs,
+    label,
+    keywords,
     sections,
     canonical,
     noindex: /\bnoindex\b/i.test(robots),

@@ -30,4 +30,4 @@ To choose the category yourself, pass `context` (an `id` or a label) to `SearchH
 <SearchHero context="glossary" />
 ```
 
-Since priority is the first ranking criterion, a category listed first can fill the whole result list for common words. Raise `maxResults` if you want the other categories to show up more often.
+Since priority is the first ranking criterion of a one-word search, a category listed first can fill the whole result list for common words. Raise `maxResults` if you want the other categories to show up more often.
