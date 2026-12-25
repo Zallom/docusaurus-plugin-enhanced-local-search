@@ -73,6 +73,7 @@ export function buildIndex(input: BuildIndexInput): BuildIndexResult {
   const {outDir, options} = input;
   const ignore = options.ignorePatterns.map((pattern) => new RegExp(pattern));
   const otherLocales = new Set(input.otherLocalePaths);
+  const boosts = options.pageBoosts.map(({match, boost}) => ({re: new RegExp(match), boost}));
   const pages: IndexedPage[] = [];
   let skipped = 0;
 
@@ -105,6 +106,7 @@ export function buildIndex(input: BuildIndexInput): BuildIndexResult {
       continue;
     }
 
+    const weight = boosts.find(({re}) => re.test(route))?.boost ?? 1;
     pages.push({
       u: url,
       t: page.title,
@@ -112,6 +114,9 @@ export function buildIndex(input: BuildIndexInput): BuildIndexResult {
       c: input.categories.find((cat) => cat.re?.test(route))?.label ?? input.defaultCategory,
       b: page.breadcrumbs,
       s: page.sections,
+      ...(page.label && {l: page.label}),
+      ...(page.keywords && {k: page.keywords}),
+      ...(weight !== 1 && {w: weight}),
     });
   }
 

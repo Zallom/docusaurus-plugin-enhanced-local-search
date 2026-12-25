@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Searches of several words are ranked by page. Rare words count more than common ones and the sections of a page add up, so a question typed in plain language finds the page that answers it. Category priority becomes a weight in that case; it stays the first criterion for a single word.
+- The sidebar label of a page (`sidebar_label`) is searched like its title. It is no longer repeated in the breadcrumbs of the result.
+- The `keywords` of a page's front matter are searched like its title: use them for the words your readers type.
+- New `pageBoosts` option to lower or raise some pages, such as a changelog.
+- A custom entry no longer comes first when the search is only the beginning of one of its keywords ("ban" and "banner"), and only answers a sentence when it matches every word.
+- More French and English stop words.
 - Fixed: the blog archive page was indexed. Docusaurus gives it no specific class, so any blog page that is not a post is now treated as a listing and skipped.
 - npm description and keywords reworded; the package homepage points to the live demo.
 

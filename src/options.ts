@@ -32,6 +32,7 @@ export const DEFAULT_OPTIONS: PluginOptions = {
     {match: '^/docs(/|$)', label: 'Docs'},
     {match: '^/blog(/|$)', label: 'Blog'},
   ],
+  pageBoosts: [],
   defaultCategory: 'Pages',
   synonyms: [],
   stopWords: {},
@@ -72,6 +73,9 @@ const schema = Joi.object<PluginOptions>({
       }),
     )
     .default(DEFAULT_OPTIONS.categories),
+  pageBoosts: Joi.array()
+    .items(Joi.object({match: Joi.string().required(), boost: Joi.number().greater(0).required()}))
+    .default(DEFAULT_OPTIONS.pageBoosts),
   defaultCategory: localized.default(DEFAULT_OPTIONS.defaultCategory),
   synonyms: Joi.array().items(Joi.array().items(Joi.string()).min(2)).default(DEFAULT_OPTIONS.synonyms),
   stopWords: Joi.object().pattern(Joi.string(), Joi.array().items(Joi.string())).default(DEFAULT_OPTIONS.stopWords),

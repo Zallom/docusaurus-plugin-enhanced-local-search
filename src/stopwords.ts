@@ -9,12 +9,14 @@ export const DEFAULT_STOP_WORDS: Record<string, string[]> = {
     'le', 'les', 'leur', 'leurs', 'm', 'ma', 'mes', 'mon', 'n', 'ne', 'nous', 'on', 'ont', 'ou', 'par',
     'pas', 'peut', 'peux', 'pour', 'pourquoi', 'qu', 'que', 'quel', 'quelle', 'quelles', 'quels', 'qui',
     'quoi', 's', 'sa', 'se', 'ses', 'son', 'sont', 'sur', 't', 'ta', 'tes', 'ton', 'tu', 'un', 'une',
-    'vous', 'y',
+    'vous', 'y', 'alors', 'avoir', 'ca', 'cela', 'celle', 'celui', 'ceux', 'donc', 'es', 'etait', 'etre', 'fais',
+    'fait', 'gens', 'lui', 'quand', 'quelqu', 'quelque', 'si', 'suis', 'veut', 'veux', 'voudrais', 'vos', 'votre',
   ],
   en: [
     'a', 'an', 'and', 'are', 'be', 'by', 'can', 'do', 'does', 'for', 'how', 'i', 'in', 'is', 'it', 'its',
     'my', 'of', 'on', 'or', 'our', 'that', 'the', 'these', 'this', 'those', 'to', 'was', 'we', 'were',
-    'what', 'which', 'who', 'why', 'with', 'you', 'your',
+    'what', 'which', 'who', 'why', 'with', 'you', 'your', 'am', 'did', 'from', 'get', 'has', 'have', 'if', 'me',
+    'people', 'should', 'so', 'some', 'someone', 'somebody', 'their', 'them', 'there', 'they', 'want', 'when',
   ],
   de: [
     'das', 'dem', 'den', 'der', 'des', 'die', 'du', 'ein', 'eine', 'einem', 'einen', 'es', 'für', 'ich',

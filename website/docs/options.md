@@ -21,7 +21,8 @@ plugins: [
 
 | Option | Default | Description |
 |---|---|---|
-| `categories` | Docs, Blog | Result groups. `match` is a regex tested on the page path (without locale prefix); a category without `match` only groups [custom entries](./custom-entries.md). `label` is a string or a per-locale map. `id` is a stable name for the `context` prop (defaults to the label). `boost` weighs the category to break ties. `priority` (default `0`) is the first ranking criterion: a category with a lower priority always comes after the others, for example `priority: -1` to always list blog posts last. |
+| `categories` | Docs, Blog | Result groups. `match` is a regex tested on the page path (without locale prefix); a category without `match` only groups [custom entries](./custom-entries.md). `label` is a string or a per-locale map. `id` is a stable name for the `context` prop (defaults to the label). `boost` weighs the category to break ties. `priority` (default `0`) is the first ranking criterion of a one-word search: a category with a lower priority always comes after the others. For example, `priority: -1` lists blog posts last. With several words it becomes a weight, see [Ranking](./ranking.md). |
+| `pageBoosts` | `[]` | Weight of some pages, as `{match, boost}`. `match` is a regex tested on the page path (without locale prefix) and the first matching rule applies. For example `{match: '^/docs/changelog', boost: 0.5}` keeps a changelog, which mentions everything, behind the pages about each topic. |
 | `contextualPriority` | `true` | Lists first the category of the page where the search is opened. See [Contextual priority](./contextual-priority.md). |
 | `defaultCategory` | `'Pages'` | Group of pages matching no category. |
 | `synonyms` | `[]` | Groups of equivalent terms. Multi-word entries are supported. |

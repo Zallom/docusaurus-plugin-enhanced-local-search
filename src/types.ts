@@ -40,6 +40,14 @@ export interface CustomEntryOption {
   standalone?: boolean;
 }
 
+/** Poids d'un groupe de pages, par exemple un changelog à faire passer derrière. */
+export interface PageBoostOption {
+  /** Expression régulière testée sur le chemin de la page, sans préfixe de locale. */
+  match: string;
+  /** Multiplie le score des pages concernées (1 : neutre, moins : plus bas). */
+  boost: number;
+}
+
 export interface BoostOptions {
   title: number;
   heading: number;
@@ -56,6 +64,8 @@ export interface PluginOptions {
   headingLevels: number[];
   maxSectionLength: number;
   categories: CategoryOption[];
+  /** Fait monter ou descendre des pages. La première règle qui correspond s'applique. */
+  pageBoosts: PageBoostOption[];
   /** Catégorie des pages qui ne correspondent à aucune entrée de `categories`. */
   defaultCategory: LocalizedString;
   synonyms: string[][];
@@ -103,7 +113,11 @@ export interface IndexedPage {
   /** Fil d'Ariane, sans la page elle-même. */
   b: string[];
   s: IndexedSection[];
-  /** Mots-clés ajoutés par `customEntries`. */
+  /** Nom court dans le menu, s'il diffère du titre. */
+  l?: string;
+  /** Poids de la page (`pageBoosts`), absent s'il vaut 1. */
+  w?: number;
+  /** Mots-clés de la page (`keywords` du front matter) et de `customEntries`. */
   k?: string;
   /** Priorité ajoutée par `customEntries`. */
   p?: number;
