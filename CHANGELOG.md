@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 - Searches of several words are ranked by page. Rare words count more than common ones and the sections of a page add up, so a question typed in plain language finds the page that answers it. Category priority becomes a weight in that case; it stays the first criterion for a single word.
 - The sidebar label of a page (`sidebar_label`) is searched like its title. It is no longer repeated in the breadcrumbs of the result.
